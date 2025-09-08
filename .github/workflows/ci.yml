@@ -1,14 +1,10 @@
 name: Java CI with Gradle
-on:
-  push:
-    branches: [ main, develop ]
-  pull_request:
-    branches: [ main, develop ]
+on: push
 
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     defaults:
       run:
         working-directory: source/did-verifier-server
@@ -24,6 +20,6 @@ jobs:
 
       - name: Test with Gradle Wrapper
         run: ./gradlew test -DskipFrontendBuild=true
-        
+
       - name: Build with Gradle Wrapper
         run: ./gradlew clean build

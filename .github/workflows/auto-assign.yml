@@ -1,16 +1,15 @@
 name: PR assignment
 on:
-    pull_request_target:
-        types: [opened, edited, synchronize, reopened, ready_for_review]
-        
+  pull_request_target:
+    types: [opened, edited, synchronize, reopened, ready_for_review]
 permissions:
   contents: read
   issues: write
   pull-requests: write
-  
+
 jobs:
   auto-assign:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Request Reviewers
         uses: actions/github-script@v6
@@ -18,7 +17,7 @@ jobs:
           script: |
             const author = context.payload.pull_request.user.login;
             let reviewers = ['jinhwankim6557', 'gw-nam', 'yoongyu-lee'];
-            
+
             if (reviewers.includes(author)) {
               if(reviewers.length === 1)
                   reviewers = reviewers.map(reviewer => reviewer === author ? 'mikyung-lee' : reviewer);
@@ -36,9 +35,9 @@ jobs:
       - name: Assign PR author and reviewers
         uses: actions/github-script@v6
         with:
-          script: |
+          script: |-
             const assignees = ['mikyung-lee', 'jinhwankim6557']; // assignees
-            
+
             await github.rest.issues.addAssignees({
               owner: context.repo.owner,
               repo: context.repo.repo,
